@@ -50,6 +50,16 @@ body {
     font-size: 12px;
 }
 
+.header-note.game-link {
+    color: #536e54;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header-note.game-link:hover {
+    color: #d8885a;
+}
+
 .workbench,
 .gallery-section {
     border: 1px solid rgba(115, 104, 83, .12);

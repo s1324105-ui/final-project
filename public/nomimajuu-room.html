@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f0e8">
+    <title>のみまじゅうのおへや</title>
+    <link rel="stylesheet" href="nomimajuu.css">
+    <link rel="stylesheet" href="room-game.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="アプリ一覧へ">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>のみまじゅうのおへや<small>DRINK BEAST ROOM</small></span>
+            </a>
+            <div class="topbar-right">
+                <span class="world-note"><i></i>ゆっくり模様替えしよう</span>
+                <a class="text-button" href="quiz.html">フラッグ工房へ ↗</a>
+            </div>
+        </header>
+
+        <section class="welcome" id="welcomeScreen" aria-labelledby="welcomeTitle">
+            <div class="welcome-copy">
+                <p class="eyebrow"><span>01</span> A DRINK, A LITTLE FRIEND, A ROOM</p>
+                <h1 id="welcomeTitle">飲み物から、<em>魔獣とお部屋</em>をつくろう。</h1>
+                <p class="lead">好きな飲み物から魔獣とフラッグが生まれるよ。<br class="desktop-only">魔獣と仲よくなりながら、お気に入りのお部屋にしよう。</p>
+                <div class="welcome-stats"><b>魔獣</b><span>＋</span><b>フラッグ</b><span>＋</span><b>お部屋づくり</b></div>
+            </div>
+
+            <div class="selection-layout">
+                <section class="drink-panel" aria-labelledby="drinkHeading">
+                    <div class="panel-heading">
+                        <div><p class="eyebrow">STEP 1 · CHOOSE A DRINK</p><h2 id="drinkHeading">魔獣のもとになる飲み物</h2></div>
+                        <span class="step-mark">01 <b>/ 02</b></span>
+                    </div>
+                    <p class="preset-label">飲み物を選んでね</p>
+                    <div class="drink-grid" id="drinkGrid" role="group" aria-label="飲み物を選ぶ"></div>
+                    <div class="theme-fields">
+                        <div class="theme-field">
+                            <label for="themeInput">飲み物の名前 <span>選んだあとに変更できます</span></label>
+                            <input id="themeInput" type="text" maxlength="100" autocomplete="off" placeholder="例：抹茶ラテ、レモネード">
+                        </div>
+                        <div class="theme-field">
+                            <label for="conditionsInput">魔獣へのひとこと <span>任意</span></label>
+                            <textarea id="conditionsInput" maxlength="500" placeholder="例：星を見るのが好き。小さな角がある。"></textarea>
+                        </div>
+                    </div>
+                    <button class="primary-button create-button" id="createButton" type="button" disabled><span>飲み物から魔獣と旗をつくる</span><span aria-hidden="true">→</span></button>
+                    <p class="panel-hint"><span>✦</span>魔獣とフラッグは同じ飲み物をテーマに作ります。</p>
+                </section>
+
+                <section class="preview-panel creation-panel" aria-labelledby="previewTitle">
+                    <span class="preview-stars" aria-hidden="true">✦ ✧</span>
+                    <p class="eyebrow" id="previewEyebrow">A LITTLE MYSTERY</p>
+                    <div class="creature-stage" id="previewArt" aria-hidden="true"><div class="orb"><span>?</span></div></div>
+                    <h2 id="previewTitle">まだ見ぬ相棒</h2>
+                    <p class="preview-description" id="previewDescription">飲み物を選ぶと、<br>魔獣とフラッグが現れるよ。</p>
+                    <div class="creation-flag" id="creationFlag" hidden aria-label="できあがったフラッグ"></div>
+                    <div class="creation-names" id="creationNames" hidden>
+                        <label class="name-field"><span>魔獣の名前</span><input id="beastNameInput" type="text" maxlength="12" autocomplete="off"></label>
+                        <label class="name-field"><span>フラッグの名前</span><input id="flagNameInput" type="text" maxlength="40" autocomplete="off"></label>
+                    </div>
+                    <button class="primary-button enter-button" id="enterRoomButton" type="button" hidden><span>この子のお部屋へ</span><span aria-hidden="true">→</span></button>
+                    <p class="generation-status" id="generationStatus" role="status" aria-live="polite" hidden></p>
+                    <p class="preview-footnote" id="previewFootnote">きみの好きな飲み物から生まれるよ</p>
+                </section>
+            </div>
+        </section>
+
+        <section class="room-game-screen" id="gameScreen" hidden aria-labelledby="gameTitle">
+            <div class="game-heading">
+                <div><p class="eyebrow">A LITTLE ROOM TO CALL HOME</p><h1 id="gameTitle">魔獣のお部屋</h1></div>
+                <button class="text-button" id="newCreationButton" type="button">別の飲み物からつくる ↗</button>
+            </div>
+
+            <div class="room-layout">
+                <aside class="beast-card room-beast-card" id="beastCard">
+                    <div class="card-topline"><span class="rarity"><i>✦</i><span id="beastElement">FAMILIAR</span></span><span class="level-pill" id="beastStage">ともだち</span></div>
+                    <div class="game-creature-stage" id="gameArt" aria-hidden="true"></div>
+                    <div class="beast-nameplate"><p id="beastSpecies">魔獣</p><h2 id="beastNameDisplay">なまえ</h2><span id="beastDrinkLabel">飲み物</span></div>
+                    <div class="bond-area">
+                        <div class="bond-line"><span>なかよし度</span><div class="bond-dots" id="bondDots" aria-hidden="true"></div><b id="bondLabel">0%</b></div>
+                        <div class="xp-track"><i id="bondFill"></i></div>
+                    </div>
+                    <p class="beast-quote" id="beastQuote">「よろしくね！」</p>
+                    <div class="friend-actions">
+                        <button class="friend-action" id="patButton" type="button"><span aria-hidden="true">♡</span>なでる</button>
+                        <button class="friend-action" id="playButton" type="button"><span aria-hidden="true">✧</span>いっしょにあそぶ</button>
+                    </div>
+                    <p class="bond-message" id="bondMessage" role="status" aria-live="polite">魔獣と仲よくなろう。</p>
+                    <button class="save-beast-button" id="saveBeastButton" type="button">この魔獣を保存</button>
+                </aside>
+
+                <section class="room-panel" aria-labelledby="roomHeading">
+                    <div class="room-panel-heading">
+                        <div><p class="eyebrow">STEP 2 · MAKE IT HOME</p><h2 id="roomHeading">お部屋を飾ろう</h2></div>
+                        <span class="room-tip">アイテムはドラッグで動かせます</span>
+                    </div>
+                    <div class="room-board" id="roomBoard" aria-label="魔獣のお部屋。家具をドラッグして模様替えできます。">
+                        <div class="room-wall"></div><div class="room-floor"></div>
+                        <div class="room-window" aria-hidden="true"><span></span></div>
+                        <div class="room-door" aria-hidden="true"></div>
+                        <div class="room-content" id="roomContent"></div>
+                    </div>
+                    <div class="room-tools">
+                        <div class="furniture-picker">
+                            <p class="tool-heading">家具を置く</p>
+                            <div class="furniture-options" id="furnitureOptions" role="group" aria-label="部屋に家具を追加"></div>
+                        </div>
+                        <div class="room-flag-tools">
+                            <div>
+                                <p class="tool-heading">フラッグ</p>
+                                <p class="room-flag-caption" id="roomFlagCaption">まだフラッグがありません</p>
+                                <label class="flag-edit-name" for="roomFlagNameInput">名前<input id="roomFlagNameInput" type="text" maxlength="40" autocomplete="off" placeholder="フラッグの名前"></label>
+                            </div>
+                            <button class="mini-button" id="saveFlagButton" type="button" disabled>このフラッグを保存</button>
+                        </div>
+                        <label class="room-name-field" for="roomNameInput">お部屋の名前<input id="roomNameInput" type="text" maxlength="40" value="まじゅうのおへや"></label>
+                        <button class="save-room-button" id="saveRoomButton" type="button">このお部屋を保存</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="collections" id="collections" aria-labelledby="collectionsTitle">
+            <div class="collection-intro"><p class="eyebrow">YOUR LITTLE COLLECTION</p><h2 id="collectionsTitle">保存した作品</h2><p>気に入った魔獣やフラッグ、お部屋をいつでも見返せます。</p></div>
+            <section class="collection-section" aria-labelledby="savedBeastsTitle"><div class="collection-heading"><h3 id="savedBeastsTitle">魔獣 <span class="collection-count" id="beastCount">0</span></h3><span>気に入った子を保存しよう</span></div><div class="collection-empty" id="beastsEmpty">保存した魔獣はまだいません。</div><div class="saved-cards" id="savedBeasts"></div></section>
+            <section class="collection-section" aria-labelledby="savedFlagsTitle"><div class="collection-heading"><h3 id="savedFlagsTitle">フラッグ <span class="collection-count" id="flagCount">0</span></h3><span>保存した旗をお部屋に飾れます</span></div><div class="collection-empty" id="flagsEmpty">保存したフラッグはまだありません。</div><div class="saved-cards flag-cards" id="savedFlags"></div></section>
+            <section class="collection-section" aria-labelledby="savedRoomsTitle"><div class="collection-heading"><h3 id="savedRoomsTitle">お部屋 <span class="collection-count" id="roomCount">0</span></h3><span>配置を保存して、また遊ぼう</span></div><div class="collection-empty" id="roomsEmpty">保存したお部屋はまだありません。</div><div class="saved-cards" id="savedRooms"></div></section>
+        </section>
+
+        <p class="status room-status" id="status" role="status" aria-live="polite"></p>
+        <footer class="site-footer"><span>のみまじゅうのおへや</span><span>小さな相棒との暮らし <i>✦</i> ゆっくり楽しもう</span></footer>
+    </main>
+    <script src="room-game.js"></script>
+</body>
+</html>

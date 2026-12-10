@@ -2,6 +2,10 @@
 
 A flexible Node.js web API that allows you to create LLM-powered applications by simply editing a Markdown prompt file. No code changes required for different use cases.
 
+## Main App: のみまじゅうのおへや
+
+Open `/nomimajuu-room.html` to create a drink-themed familiar and flag, decorate its room, and save familiar, flag, and room collections separately in browser storage. The existing flag studio remains available at `/quiz.html`; flags saved there also appear in the room game's collection.
+
 ## Features
 
 - 🎯 **Generic Design**: One API endpoint for any LLM application
@@ -178,9 +182,12 @@ generic-webapi/
 ├── package.json       # Dependencies
 ├── .env.example       # Environment variables template
 ├── public/            # Static files
-│   ├── quiz.html     # IT quiz application
-│   ├── style.css     # Styles
-│   └── quiz.css      # Quiz-specific styles
+│   ├── quiz.html            # Drink flag studio
+│   ├── nomimajuu-room.html  # Drink familiar and room game
+│   ├── room-game.js         # Room game flow and collections
+│   ├── room-game.css        # Room game layout and styling
+│   ├── style.css            # Shared styles
+│   └── quiz.css             # Flag studio styles
 └── README.md         # This file
 ```
 

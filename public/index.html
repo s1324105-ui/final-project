@@ -3,39 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アプリ一覧</title>
+    <meta name="theme-color" content="#f4f0e8">
+    <title>のみまじゅうのおへや</title>
     <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #333; }
-        h1 { font-size: 1.4rem; }
-        ul { list-style: none; padding: 0; }
-        li { padding: 12px 0; border-bottom: 1px solid #eee; }
-        a { font-size: 1.1rem; text-decoration: none; color: #0366d6; }
+        * { box-sizing: border-box; }
+        body { max-width: 780px; margin: 0 auto; padding: 48px 20px; color: #34483b; background: #f6f3e9; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+        .eyebrow { margin: 0 0 9px; color: #9b8e70; font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+        h1 { margin: 0 0 8px; font-family: Georgia, "Yu Mincho", serif; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 500; }
+        .lead { margin: 0 0 29px; color: #788175; font-size: 13px; line-height: 1.9; }
+        ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+        li { overflow: hidden; border: 1px solid #e7e4d8; border-radius: 7px; background: #fffefa; }
+        a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 20px; color: #405b45; text-decoration: none; }
+        a:hover { background: #f1f5ed; }
+        .app-title { display: block; font-family: "Yu Mincho", serif; font-size: 16px; font-weight: 700; }
+        .app-description { display: block; margin-top: 5px; color: #858b7e; font-size: 11px; line-height: 1.6; }
+        .app-arrow { flex: 0 0 auto; color: #8a9b7d; font-size: 20px; }
+        .error { color: #a57468; font-size: 12px; }
     </style>
 </head>
 <body>
-    <h1>アプリ一覧</h1>
-    <ul id="appList"></ul>
+    <p class="eyebrow">A LITTLE WORLD OF DRINKS</p>
+    <h1>飲み物から、魔獣とお部屋をつくろう。</h1>
+    <p class="lead">魔獣やフラッグを作って、お気に入りのお部屋に飾ろう。</p>
+    <ul id="appList" aria-label="アプリ一覧"></ul>
 
     <script>
-        // サーバーから .html ファイルの一覧を取得してリンクを表示する
-        async function loadPages() {
-            const response = await fetch('/api/pages');
-            const files = await response.json();
-
-            const list = document.getElementById('appList');
-            if (files.length === 0) {
-                list.innerHTML = '<li>public/ に .html ファイルがありません。</li>';
-                return;
+        const appDetails = {
+            'nomimajuu-room.html': {
+                title: 'のみまじゅうのおへや',
+                description: '飲み物から魔獣とフラッグを作り、家具を置いてお部屋を模様替え。'
+            },
+            'quiz.html': {
+                title: 'のみものフラッグ工房',
+                description: '飲み物のイメージからフラッグを作り、シールやペンで飾りつけ。'
             }
+        };
 
-            files.forEach(name => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = name;
-                a.textContent = name;
-                li.appendChild(a);
-                list.appendChild(li);
-            });
+        async function loadPages() {
+            const list = document.getElementById('appList');
+            try {
+                const response = await fetch('/api/pages');
+                if (!response.ok) throw new Error('ページ一覧を読み込めませんでした。');
+                const files = await response.json();
+                files.sort((a, b) => {
+                    if (a === b) return 0;
+                    if (a === 'nomimajuu-room.html') return -1;
+                    if (b === 'nomimajuu-room.html') return 1;
+                    return a.localeCompare(b);
+                });
+                files.forEach(name => {
+                    const details = appDetails[name] || { title: name, description: 'アプリを開きます。' };
+                    const item = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.href = name;
+                    const copy = document.createElement('span');
+                    const title = document.createElement('span');
+                    title.className = 'app-title';
+                    title.textContent = details.title;
+                    const description = document.createElement('span');
+                    description.className = 'app-description';
+                    description.textContent = details.description;
+                    copy.append(title, description);
+                    const arrow = document.createElement('span');
+                    arrow.className = 'app-arrow';
+                    arrow.setAttribute('aria-hidden', 'true');
+                    arrow.textContent = '→';
+                    link.append(copy, arrow);
+                    item.appendChild(link);
+                    list.appendChild(item);
+                });
+                if (!files.length) list.innerHTML = '<li class="error">public/ にアプリページがありません。</li>';
+            } catch (error) {
+                const item = document.createElement('li');
+                item.className = 'error';
+                item.textContent = error.message;
+                list.appendChild(item);
+            }
         }
 
         loadPages();
